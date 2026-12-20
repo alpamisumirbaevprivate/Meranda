@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мир Меранды — учимся по-русски</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff5fa8; --pink2:#ff9ad0; --lilac:#b58cff; --gold:#ffd54a; --ink:#3b1f5e;
+  --mint:#3ecf6e; --card:rgba(255,255,255,.95);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  font-family:'Nunito','Trebuchet MS','Segoe UI',system-ui,sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,255,255,.18) 0 2px, transparent 3px) 0 0/90px 90px,
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,.14) 0 2px, transparent 3px) 0 0/130px 130px,
+    linear-gradient(180deg,#2a1a6e 0%,#5b3a9e 40%,#c25fb0 80%,#ff9ad0 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#snow span{position:absolute;top:-30px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 6px #fff}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+#app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:14px 12px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.brand{font-weight:900;font-size:1.5rem;color:#fff;text-shadow:0 2px 0 #7a2c86,0 0 14px #ffb6e1}
+.chip{border:0;background:rgba(255,255,255,.9);color:var(--ink);font:inherit;font-weight:900;border-radius:999px;padding:9px 16px;font-size:1.05rem;box-shadow:0 4px 0 rgba(0,0,0,.15);cursor:pointer}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.card{background:var(--card);border-radius:28px;padding:16px;margin-bottom:14px;box-shadow:0 8px 0 rgba(122,44,134,.25),0 0 24px rgba(255,182,225,.5);border:3px solid #ffd1ea}
+.hero{display:flex;gap:14px;align-items:center}
+.hero h1{margin:0 0 4px;font-size:1.7rem;color:#c2287a}
+.hero p{margin:2px 0}
+.kaa{font-size:.9rem;color:#7b5aa6;font-weight:800}
+.fairy-big{font-size:4.4rem;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffd1ea)}
+@keyframes float{50%{transform:translateY(-8px) rotate(4deg)}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.treecard{text-align:center}
+.treecard svg{width:150px;height:auto}
+.rank{font-weight:900;color:#c2287a;font-size:1.15rem}
+.bar{height:14px;border-radius:99px;background:#f2e3ff;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd54a,#ff8cc8);border-radius:99px}
+h2{margin:6px 0 10px;color:#fff;text-shadow:0 2px 0 #7a2c86;font-size:1.35rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.subj{border:0;font:inherit;cursor:pointer;border-radius:26px;padding:16px 10px;color:#fff;background:linear-gradient(160deg,var(--c),var(--c2));box-shadow:0 7px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;overflow:hidden}
+.subj:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.subj .se{font-size:3rem;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2))}
+.subj b{font-size:1.25rem;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.subj small{opacity:.9;font-weight:800}
+.subj .mini{margin-top:4px;background:rgba(255,255,255,.3);border-radius:99px;padding:2px 10px;font-weight:900;font-size:.9rem}
+.lvl{display:flex;align-items:center;gap:12px;width:100%;border:0;font:inherit;text-align:left;background:#fff;border-radius:22px;padding:12px 14px;margin-bottom:10px;border:3px solid #ffd1ea;box-shadow:0 5px 0 rgba(122,44,134,.2);cursor:pointer;color:var(--ink)}
+.lvl:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(122,44,134,.2)}
+.lvl.next{border-color:var(--gold);background:linear-gradient(#fffbe6,#fff)}
+.lvl .le{font-size:2.2rem}
+.lvl .lt{flex:1;font-weight:900;font-size:1.15rem}
+.stars{font-size:1.3rem;letter-spacing:2px;color:#ddd}
+.stars .on{color:var(--gold);text-shadow:0 0 6px #ffe58a}
+.btn{border:0;font:inherit;font-weight:900;font-size:1.25rem;color:#fff;background:linear-gradient(#ff7cba,#ff4f9d);border-radius:999px;padding:14px 26px;box-shadow:0 6px 0 #c2287a;cursor:pointer}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #c2287a}
+.btn.alt{background:linear-gradient(#b99bff,#8f6bff);box-shadow:0 6px 0 #5b3fb8}
+.btn.full{width:100%}
+.playbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.dots{display:flex;gap:6px}
+.dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.35);display:block}
+.dots i.done{background:var(--gold);box-shadow:0 0 8px #ffe58a}
+.dots i.cur{background:#fff;transform:scale(1.25)}
+.q{text-align:center}
+.qtitle{font-size:1.5rem;font-weight:900;color:#c2287a;margin-bottom:8px}
+.say{border:0;background:#f2e3ff;border-radius:50%;width:42px;height:42px;font-size:1.2rem;cursor:pointer;vertical-align:middle}
+.big{font-size:5rem;line-height:1.15;min-height:96px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0 12px;font-weight:900;word-break:break-word}
+.big.emojis{font-size:2.5rem;line-height:1.3}
+.big.txt{font-size:3.4rem}
+.big.sm{font-size:2.2rem}
+.bigsound{border:0;font-size:4.5rem;width:130px;height:130px;border-radius:50%;background:linear-gradient(#ffe58a,#ffbf3f);box-shadow:0 8px 0 #c98a00;cursor:pointer}
+.bigsound:active{transform:translateY(6px);box-shadow:0 2px 0 #c98a00}
+.swatch{width:120px;height:120px;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 4px #ffd1ea,0 8px 0 rgba(0,0,0,.15)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:4px solid #ffd1ea;background:#fff;border-radius:22px;min-height:84px;font:inherit;font-weight:900;font-size:2.2rem;color:var(--ink);cursor:pointer;padding:6px;box-shadow:0 5px 0 rgba(122,44,134,.2)}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(122,44,134,.2)}
+.opt.letter{font-size:3.4rem}
+.opt.emoji{font-size:3.4rem}
+.opt.num{font-size:3rem}
+.opt.grp{font-size:1.7rem;line-height:1.25;word-break:break-all}
+.opt.word{font-size:1.6rem}
+.opt.ok{background:#c8f7d4;border-color:var(--mint);animation:pop .4s}
+.opt.bad{background:#ffd6d6;border-color:#ff6b6b;animation:shake .4s;opacity:.55;pointer-events:none}
+.opt.dim{opacity:.45}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.08)}}
+.slots,.tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.slot,.tile{min-width:64px;padding:0 12px;height:72px;border-radius:18px;font:inherit;font-weight:900;font-size:2.4rem;cursor:pointer;color:var(--ink)}
+.slot{border:4px dashed #ffb0d8;background:#fff7fb}
+.slot.f{border-style:solid;background:#fff;box-shadow:0 4px 0 rgba(122,44,134,.2)}
+.tile{border:0;background:linear-gradient(#e9d9ff,#c9aaff);box-shadow:0 5px 0 #8f6bff}
+.tile.used{opacity:.25;pointer-events:none}
+.slots.bad{animation:shake .4s}
+.slots.ok .slot{background:#c8f7d4;border-color:var(--mint)}
+.note{margin-top:10px;font-weight:900;color:#7b5aa6;min-height:1.4em;font-size:1.1rem}
+.fairybar{display:flex;gap:10px;align-items:flex-end;margin-top:6px}
+.fairybar .f{font-size:3.2rem;animation:float 3s ease-in-out infinite}
+.bubble{background:#fff;border-radius:20px 20px 20px 4px;padding:10px 14px;font-weight:900;font-size:1.15rem;flex:1;box-shadow:0 4px 0 rgba(0,0,0,.12);border:3px solid #ffd1ea}
+.bubble .kaa{display:block;margin-top:2px}
+.modal{position:fixed;inset:0;background:rgba(30,10,60,.65);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal.hidden{display:none}
+.mcard{background:#fff;border-radius:30px;padding:20px;max-width:520px;width:100%;max-height:90vh;overflow:auto;text-align:center;border:4px solid #ffd1ea;box-shadow:0 0 40px #ffb6e1}
+.mcard h3{margin:4px 0 8px;color:#c2287a;font-size:1.5rem}
+.mcard.help{text-align:left}
+.mcard.help p{line-height:1.5}
+.bigstars{font-size:3rem;letter-spacing:6px;color:#ddd}
+.bigstars .on{color:var(--gold);text-shadow:0 0 10px #ffe58a;animation:pop .6s both}
+.parent{background:rgba(255,255,255,.93);border-radius:22px;padding:6px 14px;border:3px solid #d9c2ff;margin-top:6px}
+.parent summary{cursor:pointer;font-weight:900;font-size:1.1rem;padding:10px 0;color:#5b3fb8}
+.parent .pc{padding:0 0 12px;line-height:1.5}
+.parent h4{margin:14px 0 4px;color:#c2287a}
+.parent textarea{width:100%;min-height:70px;border-radius:12px;border:2px solid #d9c2ff;padding:8px;font:inherit;font-size:.8rem}
+.parent .btn{font-size:.95rem;padding:9px 16px;margin:4px 4px 0 0}
+.warn{background:#fff3cd;border-radius:12px;padding:8px 10px;font-weight:800}
+.confetti{position:fixed;top:-30px;font-size:1.8rem;z-index:60;pointer-events:none;animation:cf 2.6s ease-in forwards}
+@keyframes cf{to{transform:translate(var(--dx),105vh) rotate(540deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){#snow span,.fairy-big,.fairybar .f{animation:none}}
+.chip.sm{padding:8px 12px;font-size:1rem}
+.trackname{text-align:center;color:#fff;font-weight:800;min-height:1.3em;margin:-4px 0 8px;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div id="app"></div>
+<div id="modal" class="modal hidden"></div>
+
+<script>
+/* ---------- сохранение прогресса ---------- */
+const KEY='meranda_world_v1';
+let storageOk=true;
+let state={stars:{},sound:true,music:true};
+try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){const s=JSON.parse(raw); if(s&&s.stars) state=Object.assign(state,s);}
+  localStorage.setItem(KEY+'_t','1'); localStorage.removeItem(KEY+'_t');
+}catch(e){storageOk=false;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){storageOk=false;}}
+const totalStars=()=>Object.values(state.stars).reduce((a,b)=>a+b,0);
+
+/* ---------- утилиты ---------- */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const sample=(a,n)=>shuffle(a).slice(0,n);
+const pickOne=a=>a[rnd(a.length)];
+const distract=(c,pool,n)=>[c,...shuffle(pool.filter(x=>x!==c)).slice(0,n-1)];
+const plural=(n,a,b,c)=>{const m=n%100,d=n%10;if(m>10&&m<20)return c;if(d===1)return a;if(d>1&&d<5)return b;return c;};
+
+/* ---------- звук и голос ---------- */
+const hasTTS='speechSynthesis' in window;
+let ruVoice=null;
+function initVoice(){if(!hasTTS)return;ruVoice=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ru'))||null;}
+if(hasTTS){initVoice();speechSynthesis.onvoiceschanged=initVoice;}
+const hasRu=()=>hasTTS&&(ruVoice||speechSynthesis.getVoices().length===0);
+function say(t){
+  if(!state.sound||!hasTTS||!t)return;
+  try{
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';if(ruVoice)u.voice=ruVoice;u.rate=.8;u.pitch=1.1;
+    u.onstart=()=>duck(true);u.onend=u.onerror=()=>duck(false);
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ===== Web Audio: волшебные звуки и музыка (всё синтезируется в браузере) ===== */
+let actx=null,bus=null,started=false;
+function ac(){
+  try{
+    if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();bus=actx.createGain();bus.gain.value=.5;bus.connect(actx.destination);}
+    if(actx.state==='suspended')actx.resume();
+    return actx;
+  }catch(e){return null;}
+}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+/* "колокольчик": основной тон + два верхних обертона */
+function blip(f,t,d,o={}){
+  const c=actx,g=c.createGain();
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(o.vol||.15,t+(o.att||.005));
+  g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  g.connect(o.out||c.destination);
+  (o.simple?[[1,1]]:[[1,1],[2.01,.35],[3.5,.12]]).forEach(([m,v])=>{
+    const os=c.createOscillator(),gg=c.createGain();
+    os.type=o.type||'sine';os.frequency.value=f*m;gg.gain.value=v;
+    os.connect(gg);gg.connect(g);os.start(t);os.stop(t+d+.05);
+  });
+}
+const PENT=[84,86,88,91,93,96,98,100];
+function sparkle(n=6){
+  const t=actx.currentTime;
+  for(let i=0;i<n;i++)blip(mf(pickOne(PENT)),t+i*.06+Math.random()*.02,.55,{vol:.06});
+}
+function bellsFx(n=5,vol=.05,out){
+  const t=actx.currentTime;
+  for(let i=0;i<n;i++)blip(2600+rnd(1600),t+i*.045,.28,{vol,simple:true,out});
+}
+function wand(){
+  const c=actx,t=c.currentTime,o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();
+  o.type='triangle';o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(2200,t+.4);
+  l.frequency.value=18;lg.gain.value=40;l.connect(lg);lg.connect(o.frequency);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.5);
+  o.connect(g);g.connect(c.destination);o.start(t);l.start(t);o.stop(t+.55);l.stop(t+.55);
+}
+function fx(name){
+  if(!state.sound||!ac())return;
+  const t=actx.currentTime;
+  try{
+    if(name==='ok'){wand();[72,76,79,84].forEach((m,i)=>blip(mf(m),t+.12+i*.09,.7,{vol:.13}));setTimeout(()=>sparkle(6),250);}
+    else if(name==='bad'){blip(mf(60),t,.35,{vol:.1,simple:true});blip(mf(55),t+.16,.45,{vol:.09,simple:true});}
+    else if(name==='tap'){blip(mf(91),t,.18,{vol:.06,simple:true});}
+    else if(name==='tile'){blip(mf(84+rnd(5)*2),t,.25,{vol:.09});}
+    else if(name==='next'){bellsFx(6,.05);}
+    else if(name==='star'){blip(mf(88),t,.8,{vol:.14});sparkle(4);}
+    else if(name==='done'){[72,76,79,84,88,91,96].forEach((m,i)=>blip(mf(m),t+i*.11,1.1,{vol:.13}));bellsFx(10,.05);setTimeout(()=>sparkle(12),700);}
+  }catch(e){}
+}
+
+/* ---- мелодии ---- */
+const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const nm=s=>{const m=s.match(/^([A-G])([#b]?)(\d)$/);return 12*(+m[3]+1)+NOTE[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);};
+function parse(str,k='m',start=0){
+  const ev=[];let b=start;
+  str.split(/\s+/).filter(x=>x&&x!=='|').forEach(tok=>{
+    const [n,d]=tok.split(':'),dur=parseFloat(d);
+    if(n!=='R')ev.push({b,m:nm(n),d:dur,k});
+    b+=dur;
+  });
+  return {ev,len:b-start};
+}
+/* оригинальная композиция: аккорды + арпеджио + мелодия */
+function original(name,bpm,beats,chords,arp,melody,bells){
+  const ev=[];
+  chords.forEach((c,bar)=>{
+    const b0=bar*beats;
+    ev.push({b:b0,m:c.root,d:beats*.95,k:'b'});
+    arp.forEach((idx,i)=>{if(idx>=0)ev.push({b:b0+i*beats/arp.length,m:c.tones[idx],d:.9,k:'a'});});
+    if(bells)for(let i=0;i<beats;i++)ev.push({b:b0+i,m:0,d:.3,k:'bell'});
+  });
+  const mel=parse(melody,'m');
+  return {name,bpm,len:chords.length*beats,ev:ev.concat(mel.ev)};
+}
+const JB='E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 '+
+ 'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4';
+const WW='D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1 B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:3';
+const AL='G4:1 C5:1.5 C5:.5 C5:1 E5:1 D5:1.5 C5:.5 D5:1 E5:1 C5:1.5 C5:.5 E5:1 G5:1 A5:4 A5:1 G5:1.5 E5:.5 E5:1 C5:1 D5:1.5 C5:.5 D5:1 E5:1 C5:1.5 A4:.5 A4:1 G4:1 C5:4';
+const C=(root,...tones)=>({root,tones});
+const TRACKS=[
+ Object.assign({name:'Jingle Bells',bpm:150},parse(JB)),
+ Object.assign({name:'We Wish You a Merry Christmas',bpm:135},parse(WW)),
+ Object.assign({name:'Auld Lang Syne (Новый год)',bpm:100},parse(AL)),
+ original('Волшебная шкатулка',104,4,
+   [C(36,72,76,79,84),C(33,69,72,76,81),C(29,65,69,72,77),C(31,67,71,74,79),C(36,72,76,79,84),C(33,69,72,76,81),C(29,65,69,72,77),C(31,67,71,74,79)],
+   [0,1,2,3,2,1,2,1],
+   'E6:1 G6:1 A6:1 G6:1 E6:2 C6:2 C6:1 A5:1 C6:2 D6:1 E6:1 D6:2 E6:1 G6:1 C7:2 A6:1 G6:1 E6:2 C6:1 D6:1 C6:1 A5:1 D6:3 R:1'),
+ original('Снежный вальс',138,3,
+   [C(33,69,72,76,81),C(29,65,69,72,77),C(36,67,72,76,79),C(31,67,71,74,79),C(33,69,72,76,81),C(29,65,69,72,77),C(36,67,72,76,79),C(31,67,71,74,79)],
+   [-1,0,1,-1,2,1],
+   'E6:1 A6:1 C7:1 A6:2 F6:1 E6:1 G6:1 E6:1 D6:2 B5:1 C6:1 E6:1 A6:1 F6:1 A6:1 C7:1 G6:2 E6:1 D6:3'),
+ original('Бубенцы',142,4,
+   [C(36,67,72,76,79),C(36,67,72,76,79),C(29,65,69,72,77),C(31,67,71,74,79),C(36,67,72,76,79),C(33,69,72,76,81),C(29,65,69,72,77),C(31,67,71,74,79)],
+   [-1,0,-1,1,-1,2,-1,1],
+   'G5:.5 C6:.5 E6:1 D6:.5 C6:.5 G5:1 A5:.5 C6:.5 E6:1 G6:2 A5:.5 C6:.5 F6:1 E6:.5 C6:.5 A5:1 B5:.5 D6:.5 G6:1 F6:.5 D6:.5 B5:1 E6:1 G6:1 E6:1 C6:1 C6:1 E6:1 A6:2 A5:1 C6:1 F6:2 D6:1 B5:1 G5:2',true),
+ original('Колыбельная звёзд',74,4,
+   [C(36,72,76,79,83),C(33,69,72,76,79),C(38,74,77,81,84),C(31,67,71,74,77),C(36,72,76,79,83),C(33,69,72,76,79),C(38,74,77,81,84),C(31,67,71,74,77)],
+   [0,1,2,3,2,3,2,1],
+   'B6:2 G6:2 E6:3 R:1 F6:2 A6:2 G6:3 R:1 D7:2 B6:2 C7:3 R:1 A6:2 F6:2 D6:2 B5:2')
+];
+
+/* ---- проигрыватель ---- */
+const T={g:null,i:-1,tok:0,timer:null,name:''};
+function duck(on){if(bus&&actx)bus.gain.setTargetAtTime(on?.12:.5,actx.currentTime,.1);}
+function stopMusic(){
+  if(T.timer)clearTimeout(T.timer);T.tok++;
+  if(T.g&&actx){const g=T.g;try{g.gain.cancelScheduledValues(actx.currentTime);g.gain.setTargetAtTime(0,actx.currentTime,.08);}catch(e){}setTimeout(()=>{try{g.disconnect();}catch(e){}},900);}
+  T.g=null;T.i=-1;
+}
+function showTrack(){const el=$('#trackname');if(el)el.textContent=(state.music&&T.i>=0)?'♪ '+TRACKS[T.i].name:'';}
+function playTrack(i){
+  if(!ac())return;
+  stopMusic();
+  const tr=TRACKS[i],tok=T.tok,sec=60/tr.bpm,loopLen=tr.len*sec;
+  const g=actx.createGain();g.gain.value=0;g.gain.setTargetAtTime(1,actx.currentTime,.25);g.connect(bus);
+  T.g=g;T.i=i;showTrack();
+  const loop=start=>{
+    if(tok!==T.tok)return;
+    tr.ev.forEach(e=>{
+      const t=start+e.b*sec;
+      if(e.m===0){for(let j=0;j<4;j++)blip(2800+rnd(1500),t+j*.04,.22,{vol:.03,simple:true,out:g});return;}
+      if(e.k==='b')blip(mf(e.m),t,Math.max(e.d*sec,.8),{vol:.17,simple:true,out:g,att:.02});
+      else if(e.k==='a')blip(mf(e.m),t,.7,{vol:.055,out:g});
+      else blip(mf(e.m),t,Math.max(e.d*sec*1.15,.45),{vol:.13,out:g});
+    });
+    T.timer=setTimeout(()=>loop(start+loopLen),Math.max(200,(start+loopLen-actx.currentTime-1)*1000));
+  };
+  loop(actx.currentTime+.15);
+}
+function wantedTrack(){return (view&&view.name==='play'&&game)?(game.trackOverride!=null?game.trackOverride:game.l.track):3;}
+function syncMusic(){
+  if(!started)return;
+  if(!state.music){if(T.i>=0)stopMusic();showTrack();return;}
+  const w=wantedTrack();
+  if(T.i!==w)playTrack(w);else showTrack();
+}
+document.addEventListener('visibilitychange',()=>{if(!actx)return;try{document.hidden?actx.suspend():actx.resume();}catch(e){}});
+
+function confetti(){
+  const bits=['✨','❄️','⭐','💖','🎀','👑','🌟'];
+  for(let i=0;i<34;i++){
+    const s=document.createElement('span');s.className='confetti';s.textContent=pickOne(bits);
+    s.style.left=Math.random()*100+'vw';s.style.setProperty('--dx',(Math.random()*160-80)+'px');
+    s.style.animationDelay=(Math.random()*.8)+'s';s.style.fontSize=(1.2+Math.random()*1.4)+'rem';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),3800);
+  }
+}
+/* снег */
+(function(){
+  const box=$('#snow');
+  for(let i=0;i<34;i++){
+    const s=document.createElement('span');s.textContent='❄';
+    s.style.left=Math.random()*100+'%';s.style.fontSize=(10+Math.random()*16)+'px';
+    s.style.animationDuration=(8+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';
+    box.appendChild(s);
+  }
+})();
+
+/* ---------- данные ---------- */
+const ALPHA='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'.split('');
+const VOWELS='АОУЫЭЯЁЮЕИ'.split('');
+const CONS='БВГДЖЗЙКЛМНПРСТФХЦЧШЩ'.split('');
+const SYL_C='МПТКНСЛРДБВЗХШ'.split('');
+const SYL_V='АОУИЫЭ'.split('');
+const WORDS=[
+ {w:'мама',e:'👩',k:'ana'},{w:'папа',e:'👨',k:'ata'},{w:'дом',e:'🏠',k:'úy'},{w:'кот',e:'🐱',k:'mısıq'},
+ {w:'лиса',e:'🦊',k:'túlki'},{w:'рыба',e:'🐟',k:'balıq'},{w:'слон',e:'🐘',k:'pil'},{w:'рука',e:'✋',k:'qol'},
+ {w:'нос',e:'👃',k:'murın'},{w:'яблоко',e:'🍎',k:'alma'},{w:'мяч',e:'⚽',k:'top'},{w:'снег',e:'❄️',k:'qar'},
+ {w:'звезда',e:'⭐',k:'juldız'},{w:'книга',e:'📖',k:'kitap'},{w:'собака',e:'🐶',k:'it'},{w:'заяц',e:'🐰',k:'qoyan'},
+ {w:'ёлка',e:'🎄',k:''},{w:'сыр',e:'🧀',k:''},{w:'сок',e:'🧃',k:''},{w:'лук',e:'🧅',k:''}
+];
+const noteOf=o=>o.k?`${o.w} = ${o.k}`:'';
+const BUILD=WORDS.filter(o=>['кот','дом','нос','сыр','мяч','лиса','мама','папа','рука','рыба','слон','снег','книга','сок','лук'].includes(o.w));
+const NATURE=[
+ {w:'снег',e:'❄️',k:'qar'},{w:'солнце',e:'☀️',k:'kún'},{w:'луна',e:'🌙',k:'ay'},{w:'звезда',e:'⭐',k:'juldız'},
+ {w:'цветок',e:'🌸',k:'gúl'},{w:'дерево',e:'🌳',k:'aǵash'},{w:'вода',e:'💧',k:'suw'},{w:'птица',e:'🐦',k:'qus'},
+ {w:'заяц',e:'🐰',k:'qoyan'},{w:'медведь',e:'🐻',k:'ayıw'},{w:'лиса',e:'🦊',k:'túlki'},{w:'рыба',e:'🐟',k:'balıq'},{w:'дождь',e:'🌧️',k:''}
+];
+const NUMS=['','один','два','три','четыре','пять','шесть','семь','восемь','девять','десять'];
+const NUMS_K=['','bir','eki','úsh','tórt','bes','altı','jeti','segiz','toǵız','on'];
+const FILL=['❄️','🎁','⭐','🍬','🎄','🧁','💎'];
+
+/* конструкторы вопросов */
+function mc(o){const opts=shuffle(o.opts);return Object.assign({type:'mc'},o,{opts,ans:opts.indexOf(o.ans)});}
+function build(o){return Object.assign({type:'build'},o);}
+const letterQ=(L,pool,title)=>mc({title,soundOnly:true,say:'Буква '+L.toLowerCase(),bigFallback:L.toLowerCase(),opts:distract(L,pool,4),ans:L,cls:'letter'});
+const wordPic=(o,pool,n)=>{const opts=distract(o.w,pool.map(x=>x.w),n);return mc({title:'Как это называется?',big:o.e,say:o.w,opts,ans:o.w,cls:'word',note:noteOf(o)});};
+
+/* уровни */
+const SUBJECTS=[
+{id:'abc',e:'🔤',ru:'Азбука',kaa:'Álipbe',c:'#ff7eb6',c2:'#ff4f9d',levels:[
+ {id:'abc1',e:'🅰️',t:'Гласные буквы',help:'Bul dárejede 🔊 túymesin basıń — rus háripiniń dawısı esitiledi. Balańız sol háripti 4 háripten tabıwı kerek. Dawıslı háripler: А О У Ы Э Я Ё Ю Е И. Eger dawıs shıqpasa, ekranda kishi hárip kórinedi — sonday úlken háripti tabıń.',
+  gen:()=>sample(VOWELS,5).map(L=>letterQ(L,VOWELS,'Какая это буква?'))},
+ {id:'abc2',e:'🅱️',t:'Согласные буквы',help:'Dawıssız háripler (М Т К Н С ...). 🔊 túymesin basıp tıńlań, soń durıs háripti tańlań.',
+  gen:()=>sample(CONS,5).map(L=>letterQ(L,CONS,'Какая это буква?'))},
+ {id:'abc3',e:'🔠',t:'Большая и маленькая',help:'Úlken háripke sáykes kishi háripti tabıń. Mısalı: Б — б.',
+  gen:()=>sample(ALPHA,5).map(L=>mc({title:'Найди такую же маленькую',big:L,cls:'letter',opts:distract(L.toLowerCase(),ALPHA.map(x=>x.toLowerCase()),4),ans:L.toLowerCase()}))},
+ {id:'abc4',e:'🖼️',t:'Первая буква слова',help:'Súwretke qarap, sózdiń birinshi háripin tańlań. Mısalı: 🐱 кот — К. Sózdi esitiw ushın 🔊 basıń.',
+  gen:()=>sample(WORDS,5).map(o=>{const L=o.w[0].toUpperCase();return mc({title:'С какой буквы начинается слово?',big:o.e,say:o.w,opts:distract(L,ALPHA.filter(x=>x!=='Ъ'&&x!=='Ь'),4),ans:L,cls:'letter',note:noteOf(o)});})},
+ {id:'abc5',e:'🎵',t:'Гласная или согласная?',help:'Háripti kórip, dawıslı (гласная) yamasa dawıssız (согласная) ekenin tańlań. Dawıslı — sozıp aytıw múmkin hárip (А, О, У...). Dawıssız — qalǵanları (М, Т, К...).',
+  gen:()=>sample([...VOWELS,...CONS.filter(x=>x!=='Й')],5).map(L=>mc({title:'Какая это буква?',big:L,opts:['Гласная','Согласная'],ans:VOWELS.includes(L)?'Гласная':'Согласная',cls:'word'}))}
+]},
+{id:'read',e:'📖',ru:'Чтение',kaa:'Oqıw',c:'#b58cff',c2:'#8f6bff',levels:[
+ {id:'r1',e:'🔊',t:'Слоги',help:'Bunda hárip qosındısı (слог) beriledi: МА, ПО, ТУ... 🔊 túymesin basıp tıńlań hám durıs slogdı tabıń.',
+  gen:()=>{const cs=sample(SYL_C,5);return cs.map(c=>{const v=pickOne(SYL_V);const s=c+v;const pool=SYL_V.map(x=>c+x);return mc({title:'Какой это слог?',soundOnly:true,say:s.toLowerCase(),bigFallback:s.toLowerCase(),opts:distract(s,pool,4),ans:s,cls:'letter'});});}},
+ {id:'r2',e:'🧩',t:'Собери слово',help:'Súwretke qarap, sózdi hárip-hárip jıyıń. Hárip tasların ketma-ket basıń. Qáte bolsa, qaytadan baslanadı. Sózdi esitiw ushın 🔊 basıń.',
+  gen:()=>sample(BUILD,5).map(o=>build({title:'Собери слово',big:o.e,say:o.w,target:o.w,note:noteOf(o)}))},
+ {id:'r3',e:'👀',t:'Прочитай — найди картинку',help:'Sózdi oqıń (kerek bolsa 🔊 basıń) hám sáykes súwretti tabıń.',
+  gen:()=>sample(WORDS,5).map(o=>mc({title:'Прочитай слово',big:o.w,bigClass:'txt',say:o.w,opts:distract(o.e,WORDS.map(x=>x.e),4),ans:o.e,cls:'emoji',note:noteOf(o)}))},
+ {id:'r4',e:'✏️',t:'Какой буквы не хватает?',help:'Sózdiń túsip qalǵan háripin tabıń. Mısalı: ко_ → т (кот).',
+  gen:()=>sample(WORDS.filter(o=>o.w.length>=3),5).map(o=>{const p=rnd(o.w.length);const L=o.w[p].toUpperCase();const shown=o.w.split('').map((ch,i)=>i===p?'_':ch).join(' ');
+    return mc({title:'Какой буквы не хватает?',big:o.e+' '+shown,bigClass:'sm',say:o.w,opts:distract(L,ALPHA.filter(x=>x!=='Ъ'&&x!=='Ь'),4),ans:L,cls:'letter',note:noteOf(o)});})}
+]},
+{id:'math',e:'🔢',ru:'Математика',kaa:'Matematika',c:'#ffb347',c2:'#ff7e5f',levels:[
+ {id:'m1',e:'🎁',t:'Считаем',help:'Zatlardı sanań hám durıs sandı tańlań. Birge sanań: 1, 2, 3...',
+  gen:()=>sample([1,2,3,4,5,6,7,8,9,10],5).map(n=>{const f=pickOne(FILL);const opts=distract(n,[1,2,3,4,5,6,7,8,9,10].filter(x=>Math.abs(x-n)<=3),4);return mc({title:'Сколько?',bigHtml:f.repeat(n),bigClass:'emojis',opts,ans:n,cls:'num'});})},
+ {id:'m2',e:'🔤',t:'Числа словами',help:'Sanlar rus tilinde: 1 — один, 2 — два, 3 — три, 4 — четыре, 5 — пять, 6 — шесть, 7 — семь, 8 — восемь, 9 — девять, 10 — десять. Sózdi oqıp, durıs sandı tabıń (🔊 basıp tıńlawǵa boladı).',
+  gen:()=>sample([1,2,3,4,5,6,7,8,9,10],5).map(n=>mc({title:'Какое это число?',big:NUMS[n],bigClass:'txt',say:NUMS[n],opts:distract(n,[1,2,3,4,5,6,7,8,9,10],4),ans:n,cls:'num',note:`${n} = ${NUMS[n]} = ${NUMS_K[n]}`}))},
+ {id:'m3',e:'⚖️',t:'Больше или меньше',help:'Eki sannıń qaysısı úlken (больше) yamasa kishi (меньше) ekenin tańlań.',
+  gen:()=>Array.from({length:5},()=>{let a=1+rnd(10),b=1+rnd(10);while(a===b)b=1+rnd(10);const big=rnd(2)===0;return mc({title:big?'Какое число БОЛЬШЕ?':'Какое число МЕНЬШЕ?',titleSpeak:big?'Какое число больше?':'Какое число меньше?',opts:[a,b],ans:big?Math.max(a,b):Math.min(a,b),cls:'num'});})},
+ {id:'m4',e:'🪜',t:'Что пропущено?',help:'Sanlar qatarında túsip qalǵan sandı tabıń. Mısalı: 3, 4, _, 6 → 5.',
+  gen:()=>Array.from({length:5},(_,i)=>{const max=i>=3?20:10;const desc=i===4;const len=5;let start=desc?(len+rnd(max-len+1)):(1+rnd(max-len+1));
+    const seq=Array.from({length:len},(_,j)=>desc?start-j:start+j);const h=1+rnd(len-2);const ans=seq[h];
+    const txt=seq.map((x,j)=>j===h?'_':x).join('  ');
+    return mc({title:desc?'Считай назад. Что пропущено?':'Что пропущено?',titleSpeak:'Что пропущено?',big:txt,bigClass:'txt',opts:distract(ans,[ans-2,ans-1,ans+1,ans+2,ans+3].filter(x=>x>=0),4),ans,cls:'num'});})},
+ {id:'m5',e:'➕',t:'Плюс',help:'Qosıw (+) máseleleri 10 ishinde. Súwretler járdem beredi. «плюс» = qosıw.',
+  gen:()=>Array.from({length:5},()=>{const a=1+rnd(8),b=1+rnd(9-a>0?9-a:1);const s=a+b;const f=pickOne(FILL);
+    return mc({title:'Сколько будет?',bigHtml:`<div>${f.repeat(a)} + ${f.repeat(b)}</div><div style="font-size:3rem">${a} + ${b} = ?</div>`,bigClass:'emojis',titleSpeak:`Сколько будет ${NUMS[a]} плюс ${NUMS[b]}?`,opts:distract(s,[s-2,s-1,s+1,s+2].filter(x=>x>=0&&x<=12),4),ans:s,cls:'num'});})},
+ {id:'m6',e:'➖',t:'Минус',help:'Alıw (−) máseleleri. «минус» = alıw.',
+  gen:()=>Array.from({length:5},()=>{const a=3+rnd(8),b=1+rnd(a-1);const s=a-b;const f=pickOne(FILL);
+    return mc({title:'Сколько будет?',bigHtml:`<div>${f.repeat(a)}</div><div style="font-size:3rem">${a} − ${b} = ?</div>`,bigClass:'emojis',titleSpeak:`Сколько будет ${NUMS[a]} минус ${NUMS[b]}?`,opts:distract(s,[s-2,s-1,s+1,s+2].filter(x=>x>=0),4),ans:s,cls:'num'});})},
+ {id:'m7',e:'🧮',t:'Задачка',help:'Qısqa másele. 🔊 basıp tıńlań. Sózlerdiń mánisi: было = bar edi, ещё = taǵı, осталось = qaldı, стало = boldı, сколько = neshe / qansha.',
+  gen:()=>Array.from({length:5},(_,i)=>{const plus=i%2===0;let a,b;if(plus){a=1+rnd(6);b=1+rnd(9-a);}else{a=4+rnd(6);b=1+rnd(a-1);}
+    const it=pickOne(['💎','⭐','🎁','🍬']);const s=plus?a+b:a-b;
+    const txt=plus?`У принцессы было ${a} ${it}. Ей подарили ещё ${b} ${it}. Сколько ${it} стало?`:`На ёлке было ${a} ${it}. ${b} ${it} взяла Меранда. Сколько ${it} осталось?`;
+    return mc({title:txt,titleSpeak:txt.replace(/[💎⭐🎁🍬]/g,'').replace(/\s+/g,' '),opts:distract(s,[s-2,s-1,s+1,s+2].filter(x=>x>=0),4),ans:s,cls:'num'});})}
+]},
+{id:'nat',e:'🌿',ru:'Мир вокруг',kaa:'Tábiyat',c:'#4fd1a5',c2:'#2fa8c9',levels:[
+ {id:'n1',e:'🐻',t:'Природа',help:'Súwretke qarap, sózdi tańlań. Durıs juwaptan keyin Qaraqalpaqsha awdarması kórsetiledi.',
+  gen:()=>sample(NATURE,5).map(o=>wordPic(o,NATURE,3))},
+ {id:'n2',e:'🍂',t:'Времена года',help:'Jıl fasılları: зима = qıs, весна = báhár, лето = jaz, осень = gúz.',
+  gen:()=>{const S={'зима':['❄️⛄','🎄☃️'],'весна':['🌷🐣','🌱🦋'],'лето':['☀️🍉','🏖️🌻'],'осень':['🍂🍁','🌧️☂️']};const K={'зима':'qıs','весна':'báhár','лето':'jaz','осень':'gúz'};
+    return sample(Object.keys(S),4).concat([pickOne(Object.keys(S))]).map(s=>mc({title:'Какое это время года?',big:pickOne(S[s]),opts:Object.keys(S),ans:s,cls:'word',note:`${s} = ${K[s]}`}));}},
+ {id:'n3',e:'🔎',t:'Что лишнее?',help:'Artıqsha zattı tabıń: qaysısı basqalarǵa uqsamaydı? (лишнее = artıqsha).',
+  gen:()=>{const G={animals:['🐱','🐶','🐰','🐻','🦊','🐘'],fruit:['🍎','🍌','🍇','🍊','🍓'],transport:['🚗','🚌','🚲','✈️'],clothes:['👕','👗','🧦','🧣']};
+    return Array.from({length:5},()=>{const [a,b]=sample(Object.keys(G),2);const three=sample(G[a],3);const odd=pickOne(G[b]);return mc({title:'Что лишнее?',opts:[...three,odd],ans:odd,cls:'emoji'});});}}
+]},
+{id:'more',e:'🎨',ru:'Другие предметы',kaa:'Basqa pánler',c:'#7cc4ff',c2:'#5b7cff',levels:[
+ {id:'o1',e:'🎨',t:'Цвета',help:'Reńdi tańlań: красный = qızıl, синий = kók, зелёный = jasıl, жёлтый = sarı, белый = aq, чёрный = qara.',
+  gen:()=>{const C=[['красный','#e53935','qızıl'],['синий','#1e88e5','kók'],['зелёный','#43a047','jasıl'],['жёлтый','#fdd835','sarı'],['белый','#ffffff','aq'],['чёрный','#212121','qara'],['розовый','#ff80ab',''],['оранжевый','#fb8c00','']];
+    return sample(C,5).map(c=>mc({title:'Какого цвета?',bigHtml:`<div class="swatch" style="background:${c[1]}"></div>`,say:c[0],opts:distract(c[0],C.map(x=>x[0]),4),ans:c[0],cls:'word',note:c[2]?`${c[0]} = ${c[2]}`:''}));}},
+ {id:'o2',e:'💬',t:'Вежливые слова',help:'Ádeplilik sózleri: Спасибо = raxmet, Пожалуйста = iltimas, Здравствуйте = sálemetsiz be, До свидания = xosh bolıń, Извини = keshir, Спокойной ночи = qayırlı tún.',
+  gen:()=>{const P=[['🎁','Тебе дали подарок.','Спасибо','raxmet'],['🌅','Утром ты видишь учителя.','Здравствуйте','sálemetsiz be'],['🚪','Ты идёшь домой.','До свидания','xosh bolıń'],['🙏','Ты просишь о помощи.','Пожалуйста','iltimas'],['😬','Ты нечаянно толкнула друга.','Извини','keshir'],['🌙','Ты ложишься спать.','Спокойной ночи','qayırlı tún']];
+    const all=P.map(p=>p[2]);return sample(P,5).map(p=>mc({title:p[1]+' Что сказать?',big:p[0],say:p[1],opts:distract(p[2],all,4),ans:p[2],cls:'word',note:`${p[2]} = ${p[3]}`}));}},
+ {id:'o3',e:'💻',t:'Компьютер',help:'Kompyuter ásbapları: компьютер, мышь (sıshqan), клавиатура, монитор, телефон, принтер.',
+  gen:()=>{const T=[{w:'компьютер',e:'💻',k:''},{w:'мышь',e:'🖱️',k:'sıshqan'},{w:'клавиатура',e:'⌨️',k:''},{w:'монитор',e:'🖥️',k:''},{w:'телефон',e:'📱',k:''},{w:'принтер',e:'🖨️',k:''}];return sample(T,5).map(o=>wordPic(o,T,3));}},
+ {id:'o4',e:'🏃‍♀️',t:'Части тела',help:'Deneniń bólimleri: рука = qol, нога = ayaq, нос = murın, глаз = kóz, ухо = qulaq, рот = awız.',
+  gen:()=>{const B=[{w:'рука',e:'✋',k:'qol'},{w:'нога',e:'🦶',k:'ayaq'},{w:'нос',e:'👃',k:'murın'},{w:'глаз',e:'👁️',k:'kóz'},{w:'ухо',e:'👂',k:'qulaq'},{w:'рот',e:'👄',k:'awız'}];return sample(B,5).map(o=>wordPic(o,B,3));}}
+]}
+];
+
+/* ---------- дополнительные уровни (та же сложность) ---------- */
+const W=w=>WORDS.find(o=>o.w===w);
+const YN=['Да','Нет'];
+const ABC_OK=ALPHA.filter(x=>x!=='Ъ'&&x!=='Ь');
+SUBJECTS[0].levels.push(
+ {id:'abc6',e:'🔍',t:'Найди картинку на букву',help:'Háripti kórip, usı háripten baslanatuǵın sózdiń súwretin tabıń. Mısalı: К → 🐱 кот.',
+  gen:()=>sample(WORDS,5).map(o=>{const L=o.w[0].toUpperCase();const others=WORDS.filter(x=>x.w[0]!==o.w[0]);
+    return mc({title:'Найди картинку на букву '+L,big:L,cls:'emoji',opts:[o.e,...sample(others,3).map(x=>x.e)],ans:o.e,note:noteOf(o)});})},
+ {id:'abc7',e:'🔢',t:'Буквы по порядку',help:'Álipbe boyınsha keyingi háripti tabıń. Mısalı: А Б В → Г.',
+  gen:()=>Array.from({length:5},()=>{const st=rnd(24);const a=ALPHA.slice(st,st+3),ans=ALPHA[st+3];
+    return mc({title:'Какая буква следующая?',big:a.join(' ')+' ?',bigClass:'txt',opts:distract(ans,ABC_OK,4),ans,cls:'letter'});})},
+ {id:'abc8',e:'🕵️',t:'Есть ли буква в слове?',help:'Sózde berilgen hárip bar ma? «Да» = awa, «Нет» = joq.',
+  gen:()=>sample(WORDS,5).map((o,i)=>{const yes=i%2===0;const L=yes?pickOne(o.w.split('')).toUpperCase():pickOne(ABC_OK.filter(x=>!o.w.toUpperCase().includes(x)));
+    return mc({title:'Есть ли здесь буква '+L+'?',big:o.e+' '+o.w,bigClass:'sm',opts:YN,ans:yes?'Да':'Нет',cls:'word',note:noteOf(o)});})}
+);
+SUBJECTS[1].levels.push(
+ {id:'r5',e:'✂️',t:'Первый слог',help:'Súwretke qarap, sózdiń birinshi slogın tańlań. Mısalı: 👩 мама → МА.',
+  gen:()=>sample([['мама','МА'],['папа','ПА'],['лиса','ЛИ'],['рыба','РЫ'],['рука','РУ'],['собака','СО'],['заяц','ЗА']],5).map(([w,sy])=>{const c=sy[0];
+    return mc({title:'С какого слога начинается слово?',big:W(w).e,say:w,opts:distract(sy,['А','О','У','И','Ы','Э'].map(v=>c+v),4),ans:sy,cls:'letter',note:noteOf(W(w))});})},
+ {id:'r6',e:'🖼️',t:'Что на картинке?',help:'Súwretke qarap, durıs sózdi tabıń. Sózdi esitiw ushın 🔊 basıń.',
+  gen:()=>sample(WORDS,5).map(o=>wordPic(o,WORDS,3))},
+ {id:'r7',e:'🧱',t:'Слово из слогов',help:'Súwretke qarap, sózdi slogladan jıyıń. Mısalı: ма + ма = мама.',
+  gen:()=>sample([['мама',['ма','ма']],['папа',['па','па']],['лиса',['ли','са']],['рыба',['ры','ба']],['рука',['ру','ка']],['собака',['со','ба','ка']]],5).map(([w,parts])=>build({title:'Собери слово из слогов',big:W(w).e,say:w,parts,target:w,note:noteOf(W(w))}))},
+ {id:'r8',e:'✅',t:'Правильно или нет?',help:'Súwret penen sóz sáykes pe? «Да» = awa, «Нет» = joq.',
+  gen:()=>sample(WORDS,5).map((o,i)=>{const yes=i%2===0;const pic=yes?o.e:pickOne(WORDS.filter(x=>x.w!==o.w)).e;
+    return mc({title:'Картинка и слово подходят?',big:pic+' '+o.w,bigClass:'sm',say:o.w,opts:YN,ans:yes?'Да':'Нет',cls:'word',note:noteOf(o)});})}
+);
+SUBJECTS[2].levels.push(
+ {id:'m8',e:'➡️',t:'Какое число рядом?',help:'Sanlar tártibi: keyingi (следующее) yamasa aldınǵı (перед) sandı tabıń. Mısalı: 4 → 5.',
+  gen:()=>Array.from({length:5},(_,i)=>{const nxt=i%2===0;const n=nxt?1+rnd(9):2+rnd(9);const ans=nxt?n+1:n-1;
+    return mc({title:nxt?'Какое число СЛЕДУЮЩЕЕ?':'Какое число стоит ПЕРЕД?',titleSpeak:nxt?'Какое число следующее?':'Какое число стоит перед?',big:nxt?`${n} → ?`:`? → ${n}`,bigClass:'txt',opts:distract(ans,[1,2,3,4,5,6,7,8,9,10].filter(x=>Math.abs(x-ans)<=3),4),ans,cls:'num'});})},
+ {id:'m9',e:'🔡',t:'Цифра — слово',help:'Cifrǵa sáykes sózdi tabıń. Mısalı: 5 = пять.',
+  gen:()=>sample([1,2,3,4,5,6,7,8,9,10],5).map(n=>mc({title:'Как читается число?',big:String(n),say:NUMS[n],opts:distract(NUMS[n],NUMS.slice(1),4),ans:NUMS[n],cls:'word',note:`${n} = ${NUMS[n]} = ${NUMS_K[n]}`}))},
+ {id:'m10',e:'👀',t:'Где больше?',help:'Qaysı toparda zat kóp (больше)? Sanap kóriń, soń tańlań.',
+  gen:()=>Array.from({length:5},()=>{const [f1,f2]=sample(FILL,2);let a=1+rnd(8),b=1+rnd(8);while(a===b)b=1+rnd(8);const g1=f1.repeat(a),g2=f2.repeat(b);
+    return mc({title:'Где БОЛЬШЕ?',titleSpeak:'Где больше?',opts:[g1,g2],ans:a>b?g1:g2,cls:'grp'});})},
+ {id:'m11',e:'🔺',t:'Фигуры',help:'Geometriyalıq figuralar: круг = dóńgelek, квадрат = kvadrat, треугольник = úshmúyeshlik, сердце = júrek.',
+  gen:()=>{const SH={'круг':['🔴','🟡','🟢','🔵','⚪'],'квадрат':['🟥','🟦','🟩','🟨','🟧'],'треугольник':['🔺','🔻'],'сердце':['❤️','💛','💚','💙','💜']};const K={'круг':'dóńgelek','сердце':'júrek','квадрат':'kvadrat','треугольник':'úshmúyeshlik'};
+    return Array.from({length:5},()=>{const w=pickOne(Object.keys(SH));return mc({title:'Какая это фигура?',big:pickOne(SH[w]),say:w,opts:Object.keys(SH),ans:w,cls:'word',note:`${w} = ${K[w]}`});});}}
+);
+const ANIMALS=[{w:'кот',e:'🐱',k:'mısıq'},{w:'собака',e:'🐶',k:'it'},{w:'заяц',e:'🐰',k:'qoyan'},{w:'медведь',e:'🐻',k:'ayıw'},{w:'лиса',e:'🦊',k:'túlki'},{w:'слон',e:'🐘',k:'pil'},{w:'корова',e:'🐄',k:'sıyır'},{w:'лошадь',e:'🐴',k:'at'},{w:'курица',e:'🐔',k:'tawıq'},{w:'птица',e:'🐦',k:'qus'}];
+const FRUITS=[{w:'яблоко',e:'🍎',k:'alma'},{w:'банан',e:'🍌',k:''},{w:'виноград',e:'🍇',k:'júzim'},{w:'апельсин',e:'🍊',k:''},{w:'клубника',e:'🍓',k:''},{w:'морковь',e:'🥕',k:'sábiz'},{w:'арбуз',e:'🍉',k:'qarbız'},{w:'лимон',e:'🍋',k:''}];
+const WEATHER=[{w:'солнце',e:'☀️',k:'kún'},{w:'дождь',e:'🌧️',k:'jamǵır'},{w:'снег',e:'❄️',k:'qar'},{w:'ветер',e:'🌬️',k:'samal'},{w:'облако',e:'☁️',k:'bult'},{w:'радуга',e:'🌈',k:''}];
+SUBJECTS[3].levels.push(
+ {id:'n4',e:'🐄',t:'Животные',help:'Haywanlar: кот = mısıq, собака = it, заяц = qoyan, медведь = ayıw, лиса = túlki, слон = pil, корова = sıyır, лошадь = at, курица = tawıq, птица = qus.',
+  gen:()=>sample(ANIMALS,5).map(o=>wordPic(o,ANIMALS,3))},
+ {id:'n5',e:'🍉',t:'Фрукты и овощи',help:'Miyweler hám kókónisler: яблоко = alma, виноград = júzim, морковь = sábiz, арбуз = qarbız.',
+  gen:()=>sample(FRUITS,5).map(o=>wordPic(o,FRUITS,3))},
+ {id:'n6',e:'🌈',t:'Погода',help:'Hawa rayı (погода): солнце = kún, дождь = jamǵır, снег = qar, ветер = samal, облако = bult.',
+  gen:()=>sample(WEATHER,5).map(o=>wordPic(o,WEATHER,3))},
+ {id:'n7',e:'🦌',t:'Дикие и домашние',help:'Jabayı (дикое) hám úy haywanı (домашнее). Mısalı: 🐻 — дикое, 🐱 — домашнее.',
+  gen:()=>{const wild=['🐻','🦊','🐰','🐘','🐺','🦌'],dom=['🐱','🐶','🐄','🐴','🐔','🐑'];
+    return Array.from({length:5},(_,i)=>{const isW=i%2===0;const e=pickOne(isW?wild:dom);return mc({title:'Это животное дикое или домашнее?',big:e,opts:['Дикое','Домашнее'],ans:isW?'Дикое':'Домашнее',cls:'word'});}).sort(()=>Math.random()-.5);}},
+ {id:'n8',e:'🌙',t:'День и ночь',help:'Kún dáwiri: день = kún, ночь = tún, утро = erteń, вечер (keshki waqıt).',
+  gen:()=>{const D=[['☀️','день'],['🌞','день'],['🌙','ночь'],['⭐🌙','ночь'],['🌅','утро'],['🌇','вечер']];const K={'день':'kún','ночь':'tún','утро':'erteń','вечер':''};
+    return sample(D,5).map(([e,w])=>mc({title:'Когда это бывает?',big:e,opts:['день','ночь','утро','вечер'],ans:w,cls:'word',note:K[w]?`${w} = ${K[w]}`:''}));}}
+);
+const FAMILY=[{w:'мама',e:'👩',k:'ana'},{w:'папа',e:'👨',k:'ata'},{w:'бабушка',e:'👵',k:''},{w:'дедушка',e:'👴',k:''},{w:'брат',e:'👦',k:''},{w:'сестра',e:'👧',k:''}];
+const SCHOOL=[{w:'книга',e:'📖',k:'kitap'},{w:'тетрадь',e:'📓',k:'dápter'},{w:'ручка',e:'🖊️',k:''},{w:'карандаш',e:'✏️',k:''},{w:'портфель',e:'🎒',k:''},{w:'линейка',e:'📏',k:''}];
+const NY=[{w:'ёлка',e:'🎄',k:''},{w:'Дед Мороз',e:'🎅',k:''},{w:'снеговик',e:'☃️',k:'qar adam'},{w:'подарок',e:'🎁',k:'sıylıq'},{w:'снежинка',e:'❄️',k:''},{w:'салют',e:'🎆',k:''}];
+const TRANS=[{w:'машина',e:'🚗',k:'mashina'},{w:'автобус',e:'🚌',k:'avtobus'},{w:'велосипед',e:'🚲',k:'velosiped'},{w:'самолёт',e:'✈️',k:''},{w:'поезд',e:'🚂',k:'poyız'},{w:'корабль',e:'🚢',k:'keme'}];
+const MUSIC=[{w:'пианино',e:'🎹',k:''},{w:'гитара',e:'🎸',k:''},{w:'барабан',e:'🥁',k:'dobıl'},{w:'скрипка',e:'🎻',k:''},{w:'труба',e:'🎺',k:''}];
+const CLOTH=[{w:'футболка',e:'👕',k:''},{w:'платье',e:'👗',k:'kóylek'},{w:'носки',e:'🧦',k:''},{w:'шарф',e:'🧣',k:''},{w:'перчатки',e:'🧤',k:''},{w:'шапка',e:'🧢',k:'bórik'}];
+SUBJECTS[4].levels.push(
+ {id:'o5',e:'👨‍👩‍👧',t:'Семья',help:'Shańaraq aǵzaları: мама = ana, папа = ata, бабушка, дедушка, брат, сестра. Súwretke qarap sózdi tańlań.',
+  gen:()=>sample(FAMILY,5).map(o=>wordPic(o,FAMILY,3))},
+ {id:'o6',e:'🎒',t:'Школа',help:'Mektep buyımları: книга = kitap, тетрадь = dápter, ручка, карандаш, портфель, линейка.',
+  gen:()=>sample(SCHOOL,5).map(o=>wordPic(o,SCHOOL,3))},
+ {id:'o7',e:'🎅',t:'Новый год',help:'Jańa jıl (Новый год) sózleri: ёлка, Дед Мороз, снеговик (qar adam), подарок (sıylıq), снежинка, салют.',
+  gen:()=>sample(NY,5).map(o=>wordPic(o,NY,3))},
+ {id:'o8',e:'🚂',t:'Транспорт',help:'Transport: машина = mashina, автобус = avtobus, велосипед = velosiped, самолёт, поезд = poyız, корабль = keme.',
+  gen:()=>sample(TRANS,5).map(o=>wordPic(o,TRANS,3))},
+ {id:'o9',e:'🎸',t:'Музыка',help:'Muzıka ásbapları: пианино, гитара, барабан = dobıl, скрипка, труба.',
+  gen:()=>sample(MUSIC,5).map(o=>wordPic(o,MUSIC,3))},
+ {id:'o10',e:'🧣',t:'Одежда',help:'Kiyim: футболка, платье = kóylek, носки, шарф, перчатки, шапка = bórik.',
+  gen:()=>sample(CLOTH,5).map(o=>wordPic(o,CLOTH,3))}
+);
+
+(function(){let n=0;SUBJECTS.forEach(sb=>sb.levels.forEach(l=>{l.track=n++%TRACKS.length;}));})();
+
+/* ---------- слова феи ---------- */
+const PRAISE=['Умница, Меранда!','Молодец, Меранда!','Правильно! Ты волшебница!','Ура! Так держать, Меранда!','Браво, принцесса!','Супер, Меранда!','Какая ты умная!'];
+const PRAISE_K=['Aferim, Meranda!','Ájayıp, Meranda!','Júdá jaqsı, Meranda!','Tamasha, Meranda!'];
+const TRY=['Почти! Попробуй ещё, Меранда 💖','Ничего страшного! Ещё разок!','Подумай и попробуй снова ✨','Фея верит в тебя, Меранда!'];
+const TRY_K=['Qayta urınıp kór!','Qorıqpa, Meranda, jáne bir ret!'];
+const DONE={
+ 3:['Ты настоящая принцесса знаний, Меранда! 👑','Aferim, Meranda! Júdá aqıllısań!'],
+ 2:['Какая умница, Меранда! Ещё чуть-чуть — и три звёздочки! ✨','Ájayıp, Meranda! Jáne bir az — 3 juldız!'],
+ 1:['Ты молодец, Меранда! С каждым разом получается лучше! 💖','Aferim, Meranda! Hár ret jaqsıraq boladı!']
+};
+const RANKS=[[0,'🌱 Маленькая фея'],[8,'✨ Фея букв'],[25,'⭐ Хранительница звёзд'],[55,'👑 Принцесса знаний'],[100,'❄️👑 Королева Зимней сказки']];
+const rankFor=t=>RANKS.filter(r=>t>=r[0]).pop();
+
+/* ---------- состояние экрана ---------- */
+let view={name:'home'};
+let game=null;
+function levelKey(s,l){return s.id+':'+l.id;}
+const subjStars=s=>s.levels.reduce((a,l)=>a+(state.stars[levelKey(s,l)]||0),0);
+const starsHtml=n=>`<span class="stars">${[1,2,3].map(i=>`<span class="${i<=n?'on':''}">★</span>`).join('')}</span>`;
+
+function nyText(){
+  const d=new Date(),y=d.getFullYear();
+  if(d.getMonth()===11){
+    const left=Math.round((new Date(y+1,0,1)-new Date(y,11,d.getDate()))/864e5);
+    if(left<=1)return 'Новый год уже завтра! 🎆';
+    return `До Нового года ${left} ${plural(left,'день','дня','дней')}! 🎄`;
+  }
+  if(d.getMonth()===0&&d.getDate()<=14)return 'С Новым годом, принцесса! 🎉';
+  return 'Добро пожаловать в волшебную школу! ✨';
+}
+
+/* ---------- экраны ---------- */
+function treeSVG(k){
+  const pos=[[100,62],[82,96],[120,100],[66,136],[100,130],[136,140],[52,176],[86,170],[120,176],[150,182],[70,206],[132,208]];
+  const col=['#ff5fa8','#ffd54a','#7cc4ff','#ff9ad0','#b58cff','#fff','#ff7e5f','#ffd54a','#7cc4ff','#ff5fa8','#b58cff','#fff'];
+  return `<svg viewBox="0 0 200 250" aria-hidden="true">
+    <rect x="88" y="214" width="24" height="26" rx="4" fill="#9b6a3c"/>
+    <polygon points="100,34 52,110 148,110" fill="#2fa86a"/>
+    <polygon points="100,70 38,160 162,160" fill="#27965f"/>
+    <polygon points="100,110 24,216 176,216" fill="#1f8552"/>
+    <text x="100" y="40" text-anchor="middle" font-size="34">${total()>0?'⭐':'☆'}</text>
+    ${pos.slice(0,k).map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${col[i]}" stroke="#fff" stroke-width="1.5"/>`).join('')}
+  </svg>`;
+}
+function total(){return totalStars();}
+function maxStars(){return SUBJECTS.reduce((a,s)=>a+s.levels.length*3,0);}
+
+function renderHome(){
+  const t=totalStars(),k=Math.min(12,Math.floor(t/4)),rank=rankFor(t);
+  const toNext=k>=12?0:4-(t%4);
+  app.innerHTML=`
+  <header class="top"><div class="brand">👑 Мир Меранды</div><div><button class="chip sm" data-act="music">${state.music?'🎵 Музыка':'🔕 Музыка'}</button> <button class="chip sm" data-act="sound">${state.sound?'🔊 Звук':'🔇 Звук'}</button></div></header>
+  <section class="card hero">
+    <div class="fairy-big">🧚‍♀️</div>
+    <div><h1>Привет, Меранда!</h1><p><b>${nyText()}</b></p><p class="kaa">Sálem, Meranda! Birge oynayıq!</p></div>
+  </section>
+  <div class="row2">
+    <section class="card treecard">
+      ${treeSVG(k)}
+      <div class="rank">${rank[1]}</div>
+      <div>⭐ ${t} из ${maxStars()}</div>
+      <div class="bar"><i style="width:${Math.round(t/maxStars()*100)}%"></i></div>
+      <div class="kaa">${k>=12?'Ёлка полностью украшена! 🎉':`Ещё ${toNext} ⭐ — новая игрушка на ёлке!`}</div>
+    </section>
+    <section class="card" style="display:flex;flex-direction:column;justify-content:center;gap:10px">
+      <b style="font-size:1.2rem;color:#c2287a">Что учим сегодня?</b>
+      <span class="kaa">Búgin ne úyrenemiz? Tómennen tańlań 👇</span>
+      <button class="btn full" data-act="continue">▶ Играть!</button>
+    </section>
+  </div>
+  <h2>🏰 Выбери предмет</h2>
+  <div class="grid">
+    ${SUBJECTS.map(s=>`<button class="subj" style="--c:${s.c};--c2:${s.c2}" data-act="subject" data-id="${s.id}"><span class="se">${s.e}</span><b>${s.ru}</b><small>${s.kaa}</small><span class="mini">⭐ ${subjStars(s)}/${s.levels.length*3}</span></button>`).join('')}
+  </div>
+  <h2>&nbsp;</h2>
+  <details class="parent">
+    <summary>📘 Ana ushın — для мамы (нажмите, чтобы открыть)</summary>
+    <div class="pc">
+      <h4>Bul oyın haqqında</h4>
+      <p>Bul oyın — Meranda ushın rus tilin hám dáslepki pánlerdi (álipbe, oqıw, matematika, tábiyat, basqa pánler) úyreniw ushın. Hár dárejede 5 soraw bar. Durıs juwap bergende feya maqtaydı.</p>
+      <p>Qáte bolsa qorıqpań — qayta urınıp kóriń. Juldızlar: 0 qáte — 3 ⭐, 1–2 qáte — 2 ⭐, basqa jaǵdayda — 1 ⭐.</p>
+      <p>🔊 túymesin bassańız, rus tilinde dawıslap oqıp beredi (telefonda rus dawısı qosılǵan bolıwı kerek). Hár dárejede «❓» túymesi bar — sol dáreje haqqında túsinik shıǵadı.</p>
+      <p>Balańız penen birge otırıń: durıs juwapqa maqtań, qáte bolsa birge qayta oylań.</p>
+      <h4>Nátiyjeler qalay saqlanadı?</h4>
+      <p>Juldızlar usı qurılmadaǵı brauzerde avtomat saqlanadı. Brauzer maǵlıwmatların (cookies / site data) tazalamań hám hár waqıt birdey brauzerden kiriń. Basqa telefonǵa ótkizgińiz kelse, tómendegi «Kod» arqalı kóshiriń.</p>
+      ${storageOk?'':'<p class="warn">⚠️ Bul brauzerde saqlaw óshirilgen (jabıq rejim). Nátiyjeler saqlanbaydı.</p>'}
+      <textarea id="codebox" placeholder="Kod usı jerde shıǵadı / usı jerge qoyıń"></textarea>
+      <div>
+        <button class="btn alt" data-act="export">Kod alıw</button>
+        <button class="btn alt" data-act="import">Kodtı qaytarıw</button>
+        <button class="btn alt" data-act="reset">Tazalaw</button>
+      </div>
+      <h4>Mektepte 1-klass pánleri (Ózbekstan)</h4>
+      <p>Álipbe, Ona tili / Rus tili, Oqıw savodxonlıǵı, Matematika, Tábiyat pánleri, Tarbiya, Informatika, Súwretlew óneri, Muzıka, Texnologiya, Denetárbiya. Oyında ásirese Álipbe, Oqıw hám Matematikaǵa kóp itibar berilgen.</p>
+    </div>
+  </details>`;
+}
+
+function renderSubject(){
+  const s=view.subject;
+  const nextIdx=s.levels.findIndex(l=>!state.stars[levelKey(s,l)]);
+  app.innerHTML=`
+  <header class="top"><button class="chip" data-act="home">← Карта</button><div class="brand">${s.e} ${s.ru}</div><span></span></header>
+  <div class="card" style="text-align:center"><b>⭐ ${subjStars(s)} из ${s.levels.length*3}</b><div class="kaa">${s.kaa} — dárejeni tańlań</div></div>
+  ${s.levels.map((l,i)=>`<button class="lvl ${i===nextIdx?'next':''}" data-act="level" data-i="${i}"><span class="le">${l.e}</span><span class="lt">${l.t}</span>${starsHtml(state.stars[levelKey(s,l)]||0)}</button>`).join('')}`;
+}
+
+function startLevel(s,i){
+  const l=s.levels[i];
+  game={s,i,l,qs:l.gen(),q:0,errors:0,wrongThisQ:false,done:false,b:null};
+  view={name:'play'};
+  renderPlay();
+}
+function renderPlay(){
+  app.innerHTML=`
+  <div class="playbar"><button class="chip" data-act="subject-back">← Назад</button><div class="dots" id="dots"></div><div><button class="chip sm" data-act="track-next" aria-label="Другая мелодия">🎵</button> <button class="chip sm" data-act="music" aria-label="Музыка вкл/выкл">${state.music?'⏸':'▶'}</button> <button class="chip sm" data-act="help">❓</button></div></div>
+  <div class="trackname" id="trackname"></div>
+  <section class="card q" id="qcard"></section>
+  <div class="fairybar"><div class="f">🧚‍♀️</div><div class="bubble" id="bubble"></div></div>`;
+  renderQuestion();
+  syncMusic();
+}
+function setFairy(ru,kaa){const b=$('#bubble');if(b)b.innerHTML=ru+(kaa?`<span class="kaa">${kaa}</span>`:'');}
+function dots(){return game.qs.map((_,i)=>`<i class="${i<game.q?'done':i===game.q?'cur':''}"></i>`).join('');}
+
+function renderQuestion(){
+  const q=game.qs[game.q];
+  game.wrongThisQ=false;game.answered=false;
+  $('#dots').innerHTML=dots();
+  let h=`<div class="qtitle">${q.title} <button class="say" data-act="say-title" aria-label="Прочитать">🔊</button></div>`;
+  if(q.soundOnly){
+    h+= hasRu()?`<div class="big"><button class="bigsound" data-act="say-q" aria-label="Слушать">🔊</button></div>`:`<div class="big">${q.bigFallback}</div>`;
+  }else if(q.bigHtml){
+    h+=`<div class="big ${q.bigClass||''}"><div>${q.bigHtml}</div></div>`;
+  }else if(q.big){
+    h+=`<div class="big ${q.bigClass||''}">${q.big}</div>${q.say&&q.type==='mc'?'':''}`;
+  }
+  if(q.say&&!q.soundOnly)h+=`<div style="margin-bottom:8px"><button class="say" data-act="say-q" aria-label="Слушать">🔊</button></div>`;
+  if(q.type==='mc'){
+    h+=`<div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt ${q.cls||''}" data-act="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  }else{
+    const letters=q.parts||q.target.split('');
+    let tiles;let tries=0;
+    do{tiles=shuffle(letters);tries++;}while(tiles.join('')===q.target&&tries<10);
+    game.b={tiles,slots:Array(letters.length).fill(null)};
+    h+=`<div id="buildzone"></div>`;
+  }
+  h+=`<div class="note" id="note"></div><div id="nextwrap" style="margin-top:8px"></div>`;
+  $('#qcard').innerHTML=h;
+  if(q.type==='build')renderBuild();
+  setFairy(game.q===0?`Давай начнём, ${'Меранда'}! ✨`:'Ты справишься! 💫',game.q===0?'Baslayıq, Meranda!':'');
+  if(q.soundOnly&&hasRu())setTimeout(()=>say(q.say),300);
+}
+function renderBuild(){
+  const q=game.qs[game.q],b=game.b;
+  $('#buildzone').innerHTML=`
+   <div class="slots" id="slots">${b.slots.map((t,p)=>`<button class="slot ${t!==null?'f':''}" data-act="slot" data-i="${p}">${t!==null?b.tiles[t]:''}</button>`).join('')}</div>
+   <div class="tiles">${b.tiles.map((L,i)=>`<button class="tile ${b.slots.includes(i)?'used':''}" data-act="tile" data-i="${i}">${L}</button>`).join('')}</div>`;
+}
+
+function correct(q){
+  game.answered=true;
+  fx('ok');
+  setFairy(pickOne(PRAISE),pickOne(PRAISE_K));
+  if(q.note)$('#note').textContent=q.note;
+  const last=game.q===game.qs.length-1;
+  $('#nextwrap').innerHTML=`<button class="btn full" data-act="next">${last?'Готово! 🎉':'Дальше ➜'}</button>`;
+  game.wasCorrect=true;
+}
+function wrong(){
+  if(!game.wrongThisQ){game.wrongThisQ=true;game.errors++;}
+  fx('bad');
+  setFairy(pickOne(TRY),pickOne(TRY_K));
+}
+
+function finishLevel(){
+  const e=game.errors,stars=e===0?3:e<=2?2:1;
+  const key=levelKey(game.s,game.l);
+  const before=totalStars();
+  state.stars[key]=Math.max(state.stars[key]||0,stars);
+  save();
+  const after=totalStars();
+  const gotOrnament=Math.floor(after/4)>Math.floor(before/4)&&Math.floor(after/4)<=12;
+  const newRank=rankFor(after)[1]!==rankFor(before)[1];
+  const hasNext=game.i<game.s.levels.length-1;
+  fx('done');confetti();[0,1,2].forEach(i=>{if(i<stars)setTimeout(()=>fx('star'),900+i*450);});
+  const m=DONE[stars];
+  openModal(`<div class="mcard">
+    <div style="font-size:4.4rem">🧚‍♀️</div>
+    <div class="bigstars">${[1,2,3].map(i=>`<span class="${i<=stars?'on':''}" style="animation-delay:${i*.25}s">★</span>`).join('')}</div>
+    <h3>${m[0]}</h3>
+    <p class="kaa">${m[1]}</p>
+    ${gotOrnament?'<p><b>🎄 На ёлке появилась новая игрушка!</b></p>':''}
+    ${newRank?`<p><b>Новый титул: ${rankFor(after)[1]}</b></p>`:''}
+    <div style="display:grid;gap:10px;margin-top:10px">
+      ${hasNext?'<button class="btn" data-act="nextlevel">Следующий уровень ➜</button>':''}
+      <button class="btn alt" data-act="replay">🔁 Ещё раз</button>
+      <button class="chip" data-act="subject-back">К списку уровней</button>
+    </div></div>`);
+  say('Молодец, Меранда!');
+}
+function openModal(h){const m=$('#modal');m.innerHTML=h;m.classList.remove('hidden');}
+function closeModal(){const m=$('#modal');m.classList.add('hidden');m.innerHTML='';}
+
+/* ---------- клики ---------- */
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');
+  if(!el){ if(ev.target.id==='modal')closeModal(); return; }
+  const act=el.dataset.act,i=+el.dataset.i;
+  ac();started=true;
+  if(!['opt','tile','slot','next','say-title','say-q'].includes(act))fx('tap');
+  switch(act){
+    case 'sound':state.sound=!state.sound;save();renderHome();break;
+    case 'music':state.music=!state.music;save();syncMusic();if(view.name==='home')renderHome();else{const c=el;c.textContent=state.music?'⏸':'▶';}break;
+    case 'track-next':{
+      state.music=true;save();
+      const cur=T.i>=0?T.i:wantedTrack();game.trackOverride=(cur+1)%TRACKS.length;syncMusic();
+      const mb=document.querySelector('[data-act=music]');if(mb)mb.textContent='⏸';break;}
+    case 'home':closeModal();view={name:'home'};renderHome();syncMusic();break;
+    case 'subject':view={name:'subject',subject:SUBJECTS.find(s=>s.id===el.dataset.id)};renderSubject();window.scrollTo(0,0);break;
+    case 'continue':{
+      let s=SUBJECTS.find(s=>s.levels.some(l=>!state.stars[levelKey(s,l)]))||SUBJECTS[0];
+      view={name:'subject',subject:s};renderSubject();window.scrollTo(0,0);break;}
+    case 'level':startLevel(view.subject,i);window.scrollTo(0,0);break;
+    case 'subject-back':closeModal();if(hasTTS){try{speechSynthesis.cancel();}catch(e){}}view={name:'subject',subject:game.s};renderSubject();syncMusic();break;
+    case 'say-title':{const q=game.qs[game.q];say(q.titleSpeak||q.title.replace(/[^\u0400-\u04FF0-9 ?!.,]/g,''));break;}
+    case 'say-q':say(game.qs[game.q].say);break;
+    case 'help':openModal(`<div class="mcard help"><h3>📘 Ana ushın</h3><p>${game.l.help}</p><div style="text-align:center"><button class="btn" data-act="closemodal">Jabıw</button></div></div>`);break;
+    case 'closemodal':closeModal();break;
+    case 'opt':{
+      if(game.answered)break;
+      const q=game.qs[game.q];
+      if(i===q.ans){el.classList.add('ok');document.querySelectorAll('#opts .opt').forEach(b=>{if(b!==el)b.classList.add('dim');});correct(q);}
+      else{el.classList.add('bad');wrong();}
+      break;}
+    case 'tile':{
+      if(game.answered)break;
+      const b=game.b,p=b.slots.indexOf(null);if(p<0||b.slots.includes(i))break;
+      fx('tile');b.slots[p]=i;renderBuild();
+      if(!b.slots.includes(null)){
+        const q=game.qs[game.q];const w=b.slots.map(t=>b.tiles[t]).join('');
+        if(w===q.target){$('#slots').classList.add('ok');correct(q);}
+        else{wrong();$('#slots').classList.add('bad');setTimeout(()=>{if(game&&game.b===b&&!game.answered){b.slots=b.slots.map(()=>null);renderBuild();}},650);}
+      }
+      break;}
+    case 'slot':{
+      if(game.answered)break;
+      const b=game.b;if(b.slots[i]===null)break;b.slots[i]=null;renderBuild();break;}
+    case 'next':
+      fx('next');game.q++;
+      if(game.q>=game.qs.length)finishLevel();else renderQuestion();
+      break;
+    case 'replay':closeModal();startLevel(game.s,game.i);break;
+    case 'nextlevel':closeModal();startLevel(game.s,game.i+1);break;
+    case 'export':{
+      const code=btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const tb=$('#codebox');tb.value=code;tb.select();
+      try{navigator.clipboard&&navigator.clipboard.writeText(code);}catch(e){}
+      break;}
+    case 'import':{
+      try{
+        const s=JSON.parse(decodeURIComponent(escape(atob($('#codebox').value.trim()))));
+        if(!s||typeof s.stars!=='object')throw 0;
+        state=Object.assign({stars:{},sound:true,music:true},s);save();alert('Tayın! ✅');renderHome();
+      }catch(e){alert('Kod qáte. ❌');}
+      break;}
+    case 'reset':
+      if(confirm('Barlıq juldızlardı óshiriw? / Удалить все звёзды?')){state={stars:{},sound:state.sound,music:state.music};save();renderHome();}
+      break;
+  }
+});
+
+renderHome();
+</script>
+</body>
+</html>
